@@ -103,6 +103,19 @@ const ARTWORKS = [
     }
   });
 
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || a.getAttribute('href').length < 2) return;
+    const t = document.getElementById(a.getAttribute('href').slice(1));
+    if (!t) return;
+    e.preventDefault();
+    t.scrollIntoView({ behavior: reduceMQ.matches ? 'auto' : 'smooth', block: 'start' });
+    history.replaceState(null, '', a.getAttribute('href'));
+  });
+
+  // Fetch and decode artwork before the walk reaches it, so a fast scroll never waits on image decoding
+  const predecode = (imgs) => imgs.forEach((im) => { im.loading = 'eager'; if (im.decode) im.decode().catch(() => {}); });
+
   /* ---------------- Header ---------------- */
   const header = $('.site-header');
   const onScrollHeader = () => header.classList.toggle('is-solid', window.scrollY > 40);
@@ -130,7 +143,7 @@ const ARTWORKS = [
           </div>
         </div>
         <div class="scene__cap" data-s-cap>
-          <p class="label scene__no" data-s-line>No. ${pad2(i + 1)} / ${N} · ${a.cat}</p>
+          <p class="label scene__no" data-s-line>No. ${pad2(i + 1)} / ${N} · ${side === 'l' ? 'Left' : 'Right'} wall</p>
           <h3 class="scene__title" data-s-line>${a.title}</h3>
           <p class="scene__artist" data-s-line><em>${CONFIG.artistName}</em>, ${a.year}</p>
           <p class="scene__meta" data-s-line>${a.medium} · ${dims(a)}</p>
@@ -148,7 +161,8 @@ const ARTWORKS = [
 
   const setCap = () => $$('.scene', track).forEach((sc) => sc.style.setProperty('--cap', `${$('[data-s-cap]', sc).offsetHeight}px`));
   setCap();
-  window.addEventListener('resize', setCap, { passive: true });
+  let capW = window.innerWidth;
+  window.addEventListener('resize', () => { if (window.innerWidth !== capW) { capW = window.innerWidth; setCap(); } }, { passive: true });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { setCap(); if (hasGsap()) ScrollTrigger.refresh(); });
 
   // Opening room: a small CSS 3D corridor the visitor walks into
@@ -181,7 +195,7 @@ const ARTWORKS = [
     const sc = Math.max(.8, Math.min(1.6, room.parentElement.clientWidth / 390));
     for (const p of roomParts) {
       const hide = p.near + walk > RM.PERSP - 90;
-      if (hide !== p.hidden) { p.hidden = hide; p.el.style.display = hide ? 'none' : ''; }
+      if (hide !== p.hidden) { p.hidden = hide; p.el.style.visibility = hide ? 'hidden' : ''; }
     }
     room.style.transform = `scale3d(${sc},${sc},${sc}) translate3d(0,0,${walk}px)`;
   }
@@ -199,12 +213,13 @@ const ARTWORKS = [
 
   function initStory() {
     root.classList.add('is-story');
+    predecode($$('img', track).concat($$('img', room)));
     const triggers = [];
     // Opening: walk into the room
     const intro = $('[data-story-intro]');
     const introText = $('[data-intro-text]');
     const walkObj = { w: 0 };
-    const tl0 = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: intro, start: 'top top', end: 'bottom bottom', scrub: .8 } });
+    const tl0 = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: intro, start: 'top top', end: 'bottom bottom', scrub: true } });
     tl0.to(walkObj, { w: 1650, duration: 1, ease: 'power1.inOut', onUpdate: () => setWalk(walkObj.w) }, 0)
       .to(introText, { autoAlpha: 0, y: -50, duration: .3 }, .12)
       .fromTo('[data-intro-cue]', { autoAlpha: 1 }, { autoAlpha: 0, duration: .1 }, 0)
@@ -218,7 +233,7 @@ const ARTWORKS = [
       const lines = $$('[data-s-line]', scene);
       const capShift = () => cap.offsetHeight / 2;
       gsap.set(wall, { transformOrigin: left ? '0% 50%' : '100% 50%' });
-      const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: scene, start: 'top bottom', end: 'bottom bottom', scrub: .7, invalidateOnRefresh: true } });
+      const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: scene, start: 'top bottom', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true } });
       // 1. arrival: the wall swings round from the side of the room as you walk up to it
       tl.fromTo(wall, { rotateY: left ? 38 : -38 }, { rotateY: left ? 7 : -7, duration: .34, ease: 'power1.out' }, 0)
         .fromTo(q('[data-s-plaster]'), { xPercent: left ? -14 : 14 }, { xPercent: left ? 10 : -10, duration: 1 }, 0)
@@ -234,8 +249,9 @@ const ARTWORKS = [
         .fromTo(lines, { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: .1, stagger: .03, ease: 'power2.out' }, .6);
       // 4. a held pause (.86 → 1), then the next wall slides over this one
       triggers.push(tl.scrollTrigger);
-      const ex = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: scene, start: 'bottom bottom', end: 'bottom 20%', scrub: .7 } });
-      ex.to(q('[data-s-dim]'), { opacity: .82, duration: 1 }, 0).to(art, { scale: .94, duration: 1 }, 0);
+      // exit touches only properties the arrival timeline never animates, so scrolling back cannot jump
+      const ex = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: scene, start: 'bottom bottom', end: 'bottom 20%', scrub: true } });
+      ex.fromTo(q('[data-s-dim]'), { opacity: 0 }, { opacity: .82, duration: 1 }, 0).fromTo(wall, { scale: 1 }, { scale: .95, duration: 1 }, 0);
       triggers.push(ex.scrollTrigger);
     });
     return () => {
@@ -281,7 +297,7 @@ const ARTWORKS = [
     const cy = 30;                    // painting centre line, slightly below eye level
     const SP = wide ? 1150 : 1000;    // distance between consecutive works (alternating walls)
     const z0 = 1900;
-    const VIEW = wide ? 700 : 660;    // how far in front of a work the visitor stops
+    const VIEW = wide ? 1650 : 1500;  // how far before a work it is 'in view' (walking straight, both walls visible)
     const works = ARTWORKS.map((a, i) => ({ a, i, side: i % 2 === 0 ? -1 : 1, z: -(z0 + i * SP), pw: a.w * KA, ph: a.h * KA }));
     const zEnd = works[N - 1].z - 1500;
     const zStart = 700;
@@ -366,6 +382,7 @@ const ARTWORKS = [
     corr.els = ARTWORKS.map((_, i) => $(`.work[data-work="${i}"]`, world));
     corr.glows = ARTWORKS.map((_, i) => $$(`[data-glow="${i}"]`, world));
     corr.fog = ARTWORKS.map((_, i) => [corr.els[i], $(`[data-ref="${i}"]`, world)]);
+    predecode($$('img', world));
     corr.segs = $$('[data-far]', world).map((el) => ({ el, far: +el.dataset.far, near: +el.dataset.near, kind: el.dataset.kind, fade: el.hasAttribute('data-fade'), op: 1, hidden: false }));
     return { works, D };
   }
@@ -373,7 +390,7 @@ const ARTWORKS = [
   function initCorridor(wide) {
     const { works, D } = buildCorridor(wide);
     const cam = { p: 0 };
-    const YAW = wide ? 40 : 36, SHIFT = wide ? 300 : 230, SIG = 640;
+    const YAW = wide ? 13 : 12, SIG = 900;  // a gentle glance toward the work in view; the path itself stays straight
     const PERSP = 950, EYE_GAP = 90, FAR = 9500, FADE = 3500;
     let scale = 1;
     const sizeStage = () => {
@@ -384,7 +401,7 @@ const ARTWORKS = [
     let lastIdx = -1;
     const lit = new Array(N).fill(-1), fogged = new Array(N).fill(-1);
     // Gentle "presence": the head moves a few px with walking speed, then settles at each stop.
-    let prevC = 0, sway = 0;
+    let prevC = 0, sway = 0, dirty = true;
     function render() {
       const c = -cam.p * D;
       let yaw = 0, best = 0, bw = -1;
@@ -407,7 +424,7 @@ const ARTWORKS = [
       const speed = Math.min(1, Math.abs(c - prevC) / 60); prevC = c;
       sway += (speed - sway) * .12;
       const bob = Math.sin(c / 260) * 7 * sway;
-      const camX = -yaw * SHIFT;
+      const camX = 0;
       // No plane may reach the eye: browsers project such planes incorrectly (stretched slabs,
       // blank panels). The eye sits PERSP behind the camera origin, so for each surface find the
       // corridor depth z where it comes within EYE_GAP of the eye plane and hide strips nearer
@@ -422,7 +439,7 @@ const ARTWORKS = [
         const ahead = c - sg.near;
         const op = sg.fade ? Math.round(Math.max(0, Math.min(1, (FAR - ahead) / FADE)) * 20) / 20 : 1;
         const hide = sg.near > lim[sg.kind] || op <= 0;
-        if (hide !== sg.hidden) { sg.hidden = hide; sg.el.style.display = hide ? 'none' : ''; }
+        if (hide !== sg.hidden) { sg.hidden = hide; sg.el.style.visibility = hide ? 'hidden' : ''; }
         if (op !== sg.op) { sg.op = op; sg.el.style.opacity = op < 1 ? op : ''; }
       }
       world.style.transform = `scale3d(${scale}, ${scale}, ${scale}) rotateX(${(sway * -.6).toFixed(3)}deg) rotateY(${(yaw * YAW).toFixed(3)}deg) translate3d(${(-camX).toFixed(1)}px, ${bob.toFixed(1)}px, ${(-c).toFixed(1)}px)`;
@@ -434,24 +451,24 @@ const ARTWORKS = [
       world.style.transform += ' translateZ(0.01px)';
       requestAnimationFrame(() => requestAnimationFrame(render));
     };
-    const snaps = [0, ...works.map((w) => w.p), 1];
     corr.snaps = works.map((w) => w.p);
     const tween = gsap.to(cam, {
-      p: 1, ease: 'none', onUpdate: render,
+      p: 1, ease: 'none', onUpdate: () => { dirty = true; },
       scrollTrigger: {
         trigger: stage, start: 'top top', end: () => `+=${Math.round(window.innerHeight * 10)}`,
-        pin: true, scrub: 1.2, anticipatePin: 1, invalidateOnRefresh: true,
+        pin: true, scrub: .35, anticipatePin: 1, invalidateOnRefresh: true,
         // pinning switches the stage to position:fixed; Chrome can keep a stale 3D composite
         // (flat slabs near the eye) until the view transform changes, so nudge it once
-        onToggle: () => kick(), onRefresh: () => kick(),
-        snap: { snapTo: (v) => (corr.going ? v : snaps.reduce((b, x) => (Math.abs(x - v) < Math.abs(b - v) ? x : b), 0)), directional: false, duration: { min: .5, max: 1.3 }, delay: .18, ease: 'sine.inOut' }
+        onToggle: () => kick(), onRefresh: () => kick()
+        // no snap: the walk follows the visitor's own scroll; Prev / Next glide between works
       }
     });
     corr.st = tween.scrollTrigger;
     corr.active = true;
     render();
     // keep the head-sway settling after the scroll stops
-    const settle = () => { if (sway > .002) render(); };
+    // one render per frame at most, only while something changes
+    const settle = () => { if (dirty || sway > .002) { dirty = false; render(); } };
     gsap.ticker.add(settle);
     const onResize = () => { sizeStage(); render(); };
     window.addEventListener('resize', onResize);
@@ -494,6 +511,7 @@ const ARTWORKS = [
 
   if (hasGsap()) {
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
     const mm = gsap.matchMedia();
     mm.add({ corridor: '(min-width: 768px) and (prefers-reduced-motion: no-preference)', wide: '(min-width: 1101px)' }, (ctx) => {
       if (!ctx.conditions.corridor) { setMode('flat'); return undefined; }

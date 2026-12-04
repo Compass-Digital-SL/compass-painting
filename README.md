@@ -25,8 +25,11 @@ The collection lives in `ARTWORKS` in `script.js`.
 
 How the gallery works:
 
-- Tablet and desktop (768px and up, motion allowed): a CSS 3D corridor driven by a pinned ScrollTrigger. Wall strips, paintings, glows and reflections are drawn at reduced size and scaled up, and strips beyond the camera are hidden, so Chrome stays within its GPU tile budget. If you add large 3D layers, test mid-scroll in a real browser, not only at rest.
-- Phones (under 768px, motion allowed): a vertical scroll story. The visitor walks into a small 3D room, then each painting gets its own sticky scene: the wall swings in, the light comes up, the painting comes closer, then its label, price and actions appear. It uses scrubbed ScrollTrigger timelines on sticky elements, with no pinning or scroll locking.
+- Tablet and desktop (768px and up, motion allowed): a CSS 3D corridor driven by a pinned ScrollTrigger. The visitor walks one straight path with both walls in view and glances slightly toward the painting ahead. Every painting on either wall is a button that opens the product view.
+  - Rendering: wall strips, paintings, glows and reflections are drawn at reduced size and scaled up. Strips behind the camera are hidden with `visibility`, not `display`, so they never force a layout. This keeps Chrome within its GPU tile budget. If you add large 3D layers, test mid-scroll in a real browser, not only at rest.
+  - Scroll response: there is no snap, and the scrub is short (0.35s). The camera follows the visitor's own scroll; Prev / Next glide between works. All drawing happens in one `gsap.ticker` callback that runs only while something changes.
+- Phones (under 768px, motion allowed): a vertical scroll story. The visitor walks into a small 3D room, then each painting gets its own sticky scene, alternating left and right walls. In each scene the wall swings in, the light comes up, the painting comes closer, then its label, price and actions appear. The timelines are scrubbed 1:1 with native scrolling (no smoothing, pinning or scroll locking), and artwork is decoded ahead of time so a fast flick never waits on images.
+- Smooth anchor scrolling is done in JS, not CSS. CSS `scroll-behavior: smooth` turns ScrollTrigger's programmatic scrolling into competing native animations.
 - With `prefers-reduced-motion`, both layouts fall back to the same scenes shown as a static, fully visible sequence.
 
 ## Deploy

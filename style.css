@@ -19,8 +19,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; scrollbar-gutter: stable; -webkit-text-size-adjust: 100%; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+html { scrollbar-gutter: stable; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--black); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.6; font-weight: 400; -webkit-font-smoothing: antialiased; overflow-x: clip; }
 html.is-locked { overflow: hidden; }
 img { display: block; max-width: 100%; height: auto; }
@@ -120,7 +119,7 @@ em { font-family: var(--serif-text); font-style: italic; }
 .work { position: absolute; display: block; padding: 0; margin: 0; border: 0; background: none; cursor: pointer; }
 .work__frame { position: relative; display: block; width: 100%; height: 100%; border: var(--fw, 16px) solid var(--fc, #1d1b18); box-shadow: 0 0 0 1px rgba(0,0,0,.35), 0 40px 60px -12px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(255,255,255,.06); background: var(--fc, #1d1b18); transition: box-shadow .4s; }
 .work__frame img { width: 100%; height: 100%; object-fit: cover; }
-.work:hover .work__frame { box-shadow: 0 0 0 1px rgba(0,0,0,.35), 0 50px 80px -14px rgba(0, 0, 0, .6), 0 0 0 10px rgba(180, 154, 106, .0), inset 0 0 0 1px rgba(255,255,255,.08); }
+.work:hover .work__frame { box-shadow: 0 0 0 1px rgba(0,0,0,.35), 0 50px 80px -14px rgba(0, 0, 0, .6), 0 0 0 6px rgba(205, 181, 135, .75), inset 0 0 0 1px rgba(255,255,255,.08); }
 .work:focus-visible { outline: none; }
 .work:focus-visible .work__frame { outline: 4px solid var(--brass); outline-offset: 14px; }
 .work__plaque { position: absolute; left: calc(100% + 46px); bottom: 6%; width: 230px; padding: 16px 18px; background: #f7f4ee; color: var(--charcoal); text-align: left; box-shadow: 0 6px 18px rgba(0,0,0,.18); font-size: 15px; line-height: 1.4; pointer-events: none; }
@@ -177,7 +176,7 @@ em { font-family: var(--serif-text); font-style: italic; }
 .scene__wall { position: absolute; inset: 0; overflow: hidden; background-color: #e4ddd0; backface-visibility: hidden; }
 .scene__plaster, .scene__smudge { position: absolute; inset: -30%; pointer-events: none; }
 .scene__plaster { background: var(--wall-plaster) 0 0 / 520px 390px repeat; opacity: .85; }
-.scene__smudge { background-image: radial-gradient(ellipse 30% 42% at 28% 46%, rgba(120, 104, 82, .32), rgba(120, 104, 82, 0) 70%), radial-gradient(ellipse 26% 36% at 74% 58%, rgba(255, 250, 238, .7), rgba(255, 250, 238, 0) 70%), var(--wall-plaster); background-size: 100% 100%, 100% 100%, 1400px 1050px; mix-blend-mode: multiply; opacity: .4; }
+.scene__smudge { background-image: radial-gradient(ellipse 30% 42% at 28% 46%, rgba(120, 104, 82, .32), rgba(120, 104, 82, 0) 70%), radial-gradient(ellipse 26% 36% at 74% 58%, rgba(255, 250, 238, .7), rgba(255, 250, 238, 0) 70%), var(--wall-plaster); background-size: 100% 100%, 100% 100%, 1400px 1050px; opacity: .4; }
 .scene--r .scene__smudge { background-position: 0 0, 0 0, 700px 300px; }
 .scene__beam { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 62% 40% at 50% 30%, rgba(255, 242, 214, .78) 0%, rgba(255, 238, 206, .28) 45%, rgba(255, 238, 206, 0) 72%), radial-gradient(ellipse 95% 80% at 50% 38%, rgba(40, 33, 25, 0) 45%, rgba(40, 33, 25, .42) 100%); }
 .scene__skirt { position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: linear-gradient(#34302b, #1c1a18); }
@@ -203,7 +202,6 @@ em { font-family: var(--serif-text); font-style: italic; }
 .is-story .story-intro__stage { position: sticky; top: 0; }
 .is-story .scene { height: 300vh; height: 300svh; }
 .is-story .scene__stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 0; }
-.is-story .scene__wall { will-change: transform; }
 .story-end { padding: 80px var(--pad) 90px; text-align: center; background: #0d0c0b; }
 .story-end .label { color: var(--brass-hi); }
 .story-end__title { font-family: var(--serif); font-size: clamp(28px, 7vw, 40px); line-height: 1.1; margin: 10px 0 26px; }
