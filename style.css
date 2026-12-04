@@ -98,57 +98,12 @@ em { font-family: var(--serif-text); font-style: italic; }
   .opening__hang { height: 78vw; max-height: 520px; order: -1; }
 }
 
-/* Gallery — corridor */
+/* Gallery */
 .gallery { position: relative; background: var(--black); }
-.stage { display: none; position: relative; height: 100vh; overflow: hidden; background: #0c0c0b; }
-.view { position: absolute; inset: 0; z-index: 0; overflow: hidden; perspective-origin: 50% 47%; background: radial-gradient(ellipse 60% 55% at 50% 47%, #3a352d 0%, #17160f 60%, #0c0c0b 100%); }
-.is-corridor .stage { display: block; }
-.is-corridor .flat { display: none; }
-.world { position: absolute; left: 50%; top: 47%; width: 0; height: 0; transform-style: preserve-3d; will-change: transform; }
-.world > * { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
-.world { --wall-plaster: url("assets/img/limewash.webp"); --wall-occl: linear-gradient(180deg, rgba(24, 19, 14, .42) 0%, rgba(24, 19, 14, .1) 9%, rgba(24, 19, 14, 0) 22%, rgba(24, 19, 14, 0) 80%, rgba(24, 19, 14, .2) 89.7%, #2e2b27 90%, #24221f 100%); --floor-img: repeating-linear-gradient(0deg, transparent 0 499px, rgba(255, 255, 255, .045) 499px 501px), linear-gradient(90deg, rgba(0,0,0,.34), rgba(255, 236, 200, .06) 50%, rgba(0,0,0,.34)); }
-.wall { background-color: #e6e0d4; overflow: hidden; }
-.glow { pointer-events: none; opacity: .2; background: radial-gradient(ellipse 46% 44% at 50% 38%, rgba(255, 236, 200, .5) 0%, rgba(255, 232, 192, .2) 46%, rgba(255, 232, 192, 0) 72%); }
-.floor { background-color: rgba(28, 26, 23, .9); }
-.ceiling { background-color: #262420; }
-.ceiling__light { background: rgba(255, 238, 205, .78); }
-.endwall { background: radial-gradient(ellipse 30% 42% at 50% 52%, #fff6e4 0%, #d9cdb6 40%, #8c8170 100%); display: grid; place-items: center; text-align: center; color: var(--charcoal); backface-visibility: hidden; }
-.endwall__door { width: 30%; height: 62%; margin-top: 18%; background: linear-gradient(#f7eedd, #fffaf0); box-shadow: inset 0 0 0 14px #cfc3ad; display: grid; place-items: center; }
-.endwall__text { font-family: var(--serif); font-size: 64px; line-height: 1.05; }
-.endwall__label { font-size: 22px; letter-spacing: .3em; text-transform: uppercase; color: #6e6455; margin-bottom: 18px; }
-.work { position: absolute; display: block; padding: 0; margin: 0; border: 0; background: none; cursor: pointer; }
 .work__frame { position: relative; display: block; width: 100%; height: 100%; border: var(--fw, 16px) solid var(--fc, #1d1b18); box-shadow: 0 0 0 1px rgba(0,0,0,.35), 0 40px 60px -12px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(255,255,255,.06); background: var(--fc, #1d1b18); transition: box-shadow .4s; }
 .work__frame img { width: 100%; height: 100%; object-fit: cover; }
-.work:hover .work__frame { box-shadow: 0 0 0 1px rgba(0,0,0,.35), 0 50px 80px -14px rgba(0, 0, 0, .6), 0 0 0 6px rgba(205, 181, 135, .75), inset 0 0 0 1px rgba(255,255,255,.08); }
-.work:focus-visible { outline: none; }
-.work:focus-visible .work__frame { outline: 4px solid var(--brass); outline-offset: 14px; }
-.work__plaque { position: absolute; left: calc(100% + 46px); bottom: 6%; width: 230px; padding: 16px 18px; background: #f7f4ee; color: var(--charcoal); text-align: left; box-shadow: 0 6px 18px rgba(0,0,0,.18); font-size: 15px; line-height: 1.4; pointer-events: none; }
-.work--r .work__plaque { left: auto; right: calc(100% + 46px); }
-.work__plaque b { display: block; font-family: var(--serif); font-weight: 400; font-size: 21px; line-height: 1.15; margin: 4px 0 6px; }
-.work__plaque span { display: block; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #7b7468; }
-.work__plaque i { display: block; font-style: normal; margin-top: 8px; color: #6d5b37; font-weight: 500; }
-.work-ref { pointer-events: none; opacity: .16; backface-visibility: hidden; -webkit-mask-image: linear-gradient(0deg, rgba(0,0,0,.9), rgba(0,0,0,0) 55%); mask-image: linear-gradient(0deg, rgba(0,0,0,.9), rgba(0,0,0,0) 55%); }
-.work-ref img { width: 100%; height: 100%; object-fit: cover; }
 
-.stage__intro { position: absolute; z-index: 2; left: var(--pad); top: calc(var(--header-h) + 34px); max-width: 380px; padding: 26px 28px; background: rgba(17, 17, 16, .82); color: var(--ivory); pointer-events: none; }
-.stage__intro .label { color: var(--brass-hi); }
-.stage__intro-title { font-family: var(--serif); font-size: clamp(36px, 3.6vw, 56px); line-height: 1.05; margin: 10px 0 12px; }
-.stage__intro-text { font-size: 16px; color: rgba(241, 238, 231, .8); font-weight: 300; }
-.hud { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) auto; align-items: end; gap: 32px; padding: 0 var(--pad) 30px; color: var(--ivory); pointer-events: none; background: linear-gradient(0deg, rgba(10, 10, 9, .78), rgba(10, 10, 9, 0)); padding-top: 90px; }
-.hud > * { pointer-events: auto; }
-.hud .label { color: var(--brass-hi); }
-.hud__title { font-family: var(--serif); font-size: clamp(24px, 2.2vw, 34px); line-height: 1.1; margin-top: 8px; }
-.hud__meta { font-size: 14px; color: rgba(241, 238, 231, .7); margin-top: 4px; }
-.hud__progress { height: 1px; background: rgba(241, 238, 231, .2); align-self: center; margin-bottom: 22px; }
-.hud__progress span { display: block; height: 100%; width: 100%; background: var(--brass); transform-origin: 0 50%; transform: scaleX(0); }
-.hud__ctrl { display: flex; align-items: center; gap: 10px; }
-.hud__view, .hud__index { height: 46px; padding: 0 18px; border: 1px solid rgba(241, 238, 231, .35); background: rgba(17, 17, 16, .4); color: var(--ivory); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
-.hud__view { background: var(--brass); color: var(--black); border-color: var(--brass); }
-.hud__view:hover { background: var(--brass-hi); }
-.hud__index:hover { border-color: var(--brass); }
-@media (max-width: 1100px) { .hud { grid-template-columns: 1fr auto; } .hud__progress { display: none; } .stage__intro { max-width: 300px; } }
-
-/* Gallery — mobile exhibition (scroll story). Without motion it is a calm, static walk of the same scenes. */
+/* Gallery — the exhibition walk (scroll story, all screen sizes). Without motion it is a calm, static walk of the same scenes. */
 .flat { --wall-plaster: url("assets/img/limewash.webp"); background: #0d0c0b; color: var(--ivory); }
 .story-intro__stage { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: #0d0c0b; }
 .story-intro__view { position: absolute; inset: 0; perspective: 600px; perspective-origin: 50% 50%; }
@@ -208,9 +163,16 @@ em { font-family: var(--serif-text); font-style: italic; }
 .flat__all { display: inline-flex; }
 @media (max-height: 640px) { .scene__desc { -webkit-line-clamp: 2; } .scene__title { font-size: 26px; } }
 @media (min-width: 768px) {
-  .scene__stage { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); grid-template-rows: 1fr; align-items: center; gap: 5vw; }
-  .scene__art { right: 44%; bottom: 40px; }
-  .scene__cap { grid-column: 2; grid-row: 1; max-width: 440px; }
+  .scene__stage { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); grid-template-rows: 1fr; align-items: center; gap: 5vw; padding-top: calc(var(--header-h) + 40px); padding-bottom: 48px; }
+  .scene__art { top: calc(var(--header-h) + 9vh); right: 42%; bottom: 9vh; }
+  .scene__btn { width: min(86cqw, 86cqh * var(--ar)); }
+  .scene__cap { grid-column: 2; grid-row: 1; max-width: 460px; }
+  .scene__title { font-size: clamp(34px, 3.2vw, 48px); }
+  .scene__artist { font-size: 17px; }
+  .scene__meta { font-size: 14px; }
+  .scene__desc { font-size: 16.5px; margin-top: 14px; }
+  .scene__price { font-size: 28px; }
+  .scene__buy { margin-top: 20px; }
   .scene__desc { -webkit-line-clamp: unset; }
 }
 .noscript { color: var(--ivory); padding: 40px var(--pad); }

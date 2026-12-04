@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@0;1&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -69,30 +69,7 @@
     <!-- Main experience: the walk-through gallery -->
     <section class="gallery" id="gallery" aria-labelledby="gallery-title">
       <h2 id="gallery-title" class="visually-hidden">The Long Room: an exhibition of twelve paintings</h2>
-      <div class="stage" data-stage>
-        <div class="view" data-view><div class="world" data-world></div></div>
-        <div class="stage__intro" data-intro>
-          <p class="label">Exhibition · 2024–2025</p>
-          <p class="stage__intro-title">The Long Room</p>
-          <p class="stage__intro-text">Twelve paintings by Ilse Varenne. Scroll to walk the room, and select any work to step closer.</p>
-        </div>
-        <div class="hud" data-hud>
-          <div class="hud__now" aria-live="polite">
-            <p class="label hud__count">Exhibition <span data-hud-index>01</span> / <span data-hud-total>12</span></p>
-            <p class="hud__title" data-hud-title></p>
-            <p class="hud__meta" data-hud-meta></p>
-          </div>
-          <div class="hud__progress" aria-hidden="true"><span data-hud-bar></span></div>
-          <div class="hud__ctrl">
-            <button class="icon-btn" type="button" data-prev aria-label="Previous artwork"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-            <button class="hud__view" type="button" data-view-current>View work</button>
-            <button class="icon-btn" type="button" data-next aria-label="Next artwork"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-            <button class="hud__index" type="button" data-open-index aria-haspopup="dialog">All works</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Mobile exhibition (scroll story); also the reduced-motion and no-3D gallery -->
+      <!-- The exhibition: a scroll story on every screen size (static when motion is reduced) -->
       <div class="flat" data-flat>
         <div class="story-intro" data-story-intro>
           <div class="story-intro__stage">
@@ -406,6 +383,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-  <script src="script.js?v=4" defer></script>
+  <script src="script.js?v=5" defer></script>
 </body>
 </html>
