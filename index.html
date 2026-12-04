@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Salle Varenne — Original paintings by Ilse Varenne</title>
+  <meta name="description" content="Walk through a digital exhibition of twelve original paintings by Ilse Varenne. Step close to any work, see its size, price and availability, and send an order request to the studio.">
+  <meta name="theme-color" content="#111110">
+  <link rel="canonical" href="https://compass-painting.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Salle Varenne">
+  <meta property="og:title" content="Salle Varenne — Step inside the art">
+  <meta property="og:description" content="A walk-through exhibition of twelve original paintings, each available to order from the artist's studio.">
+  <meta property="og:url" content="https://compass-painting.vercel.app/">
+  <meta property="og:image" content="https://compass-painting.vercel.app/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Three framed paintings lit by warm gallery spotlights on a dark wall">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@0;1&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="Salle Varenne, back to top">
+      <span class="brand__mark" aria-hidden="true">SV</span>
+      <span class="brand__name">Salle Varenne</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#collection">Collection</a></li>
+        <li><a href="#artist">Artist</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#spaces">Your space</a></li>
+      </ul>
+    </nav>
+    <button class="cart-btn" type="button" data-open-cart aria-haspopup="dialog">
+      <span>Cart</span>
+      <span class="cart-btn__count" data-cart-count aria-label="0 items">0</span>
+    </button>
+  </header>
+
+  <main id="main">
+    <!-- A. Opening -->
+    <section class="opening" aria-labelledby="opening-title">
+      <div class="opening__copy">
+        <p class="label">Salle Varenne · Original paintings by Ilse Varenne</p>
+        <h1 id="opening-title" class="opening__title"><span class="line">Art deserves</span> <span class="line">to be <em>experienced.</em></span></h1>
+        <p class="opening__lede">Explore a collection of original paintings, each created to bring its own character into your space.</p>
+        <div class="opening__ctas">
+          <a class="btn btn--brass" href="#gallery">Enter the Gallery</a>
+          <a class="btn btn--line" href="#artist">Meet the Artist</a>
+        </div>
+      </div>
+      <div class="opening__hang" aria-hidden="true">
+        <figure class="hang hang--a"><span class="hang__light"></span><img src="assets/art/blue-hour-turning-900.webp" alt="" width="600" height="900"></figure>
+        <figure class="hang hang--b"><span class="hang__light"></span><img src="assets/art/the-long-afternoon-900.webp" alt="" width="900" height="450"></figure>
+        <figure class="hang hang--c"><span class="hang__light"></span><img src="assets/art/night-garden-peonies-900.webp" alt="" width="738" height="900"></figure>
+      </div>
+      <a class="opening__scroll" href="#gallery"><span>Scroll to enter</span><i aria-hidden="true"></i></a>
+    </section>
+
+    <!-- Main experience: the walk-through gallery -->
+    <section class="gallery" id="gallery" aria-labelledby="gallery-title">
+      <h2 id="gallery-title" class="visually-hidden">The Long Room: an exhibition of twelve paintings</h2>
+      <div class="stage" data-stage>
+        <div class="view" data-view><div class="world" data-world></div></div>
+        <div class="stage__intro" data-intro>
+          <p class="label">Exhibition · 2024–2025</p>
+          <p class="stage__intro-title">The Long Room</p>
+          <p class="stage__intro-text">Twelve paintings by Ilse Varenne. Scroll to walk the room, and select any work to step closer.</p>
+        </div>
+        <div class="hud" data-hud>
+          <div class="hud__now" aria-live="polite">
+            <p class="label hud__count">Exhibition <span data-hud-index>01</span> / <span data-hud-total>12</span></p>
+            <p class="hud__title" data-hud-title></p>
+            <p class="hud__meta" data-hud-meta></p>
+          </div>
+          <div class="hud__progress" aria-hidden="true"><span data-hud-bar></span></div>
+          <div class="hud__ctrl">
+            <button class="icon-btn" type="button" data-prev aria-label="Previous artwork"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="hud__view" type="button" data-view-current>View work</button>
+            <button class="icon-btn" type="button" data-next aria-label="Next artwork"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            <button class="hud__index" type="button" data-open-index aria-haspopup="dialog">All works</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flat gallery: mobile, reduced motion, and no-3D fallback -->
+      <div class="flat" data-flat>
+        <div class="flat__head">
+          <p class="label">Exhibition · 2024–2025</p>
+          <p class="flat__title">The Long Room</p>
+          <p class="flat__text">Twelve paintings by Ilse Varenne. Swipe along the wall, and tap any work to step closer.</p>
+        </div>
+        <ol class="flat__track" data-flat-track aria-label="Artworks in the exhibition"></ol>
+        <div class="flat__ctrl">
+          <button class="icon-btn icon-btn--dark" type="button" data-flat-prev aria-label="Previous artwork"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <p class="label" aria-live="polite">Exhibition <span data-flat-index>01</span> / 12</p>
+          <button class="icon-btn icon-btn--dark" type="button" data-flat-next aria-label="Next artwork"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <button class="btn btn--line btn--dark flat__all" type="button" data-open-index aria-haspopup="dialog">See all twelve works</button>
+      </div>
+      <noscript><p class="noscript">The walk-through gallery needs JavaScript. You can still read about the artist and her process below.</p></noscript>
+    </section>
+
+    <!-- B. Featured -->
+    <section class="featured" id="collection" aria-labelledby="featured-title">
+      <header class="section-head">
+        <p class="label">Signature works</p>
+        <h2 id="featured-title" class="section-title">Three paintings to begin with</h2>
+        <p class="section-lede">If you only have a minute, start here: one landscape, one portrait and one surface you will want to touch.</p>
+      </header>
+      <article class="feature">
+        <button class="feature__art" type="button" data-open="tidewater-hymn" aria-label="View Tidewater Hymn">
+          <img src="assets/art/tidewater-hymn-900.webp" srcset="assets/art/tidewater-hymn-900.webp 900w, assets/art/tidewater-hymn-1800.webp 1800w" sizes="(min-width: 900px) 62vw, 92vw" alt="Tidewater Hymn: a salt marsh at dusk, peach light on still water beneath a blue-grey sky" width="900" height="600" loading="lazy">
+        </button>
+        <div class="feature__text">
+          <p class="feature__num">I</p>
+          <h3 class="feature__title">Tidewater Hymn</h3>
+          <p class="label">Oil on linen · 150 × 100 cm · 2025</p>
+          <p>The last minute of light over a salt marsh. The sky is laid in thin, the reeds thick and quick, so the painting changes as you walk past it.</p>
+          <button class="link-btn" type="button" data-open="tidewater-hymn">Step closer <span aria-hidden="true">→</span></button>
+        </div>
+      </article>
+      <article class="feature feature--flip">
+        <button class="feature__art" type="button" data-open="blue-hour-turning" aria-label="View Blue Hour, Turning">
+          <img src="assets/art/blue-hour-turning-900.webp" srcset="assets/art/blue-hour-turning-900.webp 600w, assets/art/blue-hour-turning-1800.webp 1200w" sizes="(min-width: 900px) 34vw, 80vw" alt="Blue Hour, Turning: a woman in profile against a dusky blue ground, warm light catching her face" width="600" height="900" loading="lazy">
+        </button>
+        <div class="feature__text">
+          <p class="feature__num">II</p>
+          <h3 class="feature__title">Blue Hour, Turning</h3>
+          <p class="label">Oil on panel · 60 × 90 cm · 2024</p>
+          <p>A portrait about the moment before someone speaks. Cool blues carry most of the panel; a thin edge of warm light does the rest.</p>
+          <button class="link-btn" type="button" data-open="blue-hour-turning">Step closer <span aria-hidden="true">→</span></button>
+        </div>
+      </article>
+      <article class="feature">
+        <button class="feature__art" type="button" data-open="strata-salt-and-iron" aria-label="View Strata, Salt and Iron">
+          <img src="assets/art/strata-salt-and-iron-900.webp" srcset="assets/art/strata-salt-and-iron-900.webp 900w, assets/art/strata-salt-and-iron-1800.webp 1800w" sizes="(min-width: 900px) 58vw, 92vw" alt="Strata, Salt and Iron: layered bands of rust, slate and salt white with knife-scraped texture and fragments of metal leaf" width="900" height="675" loading="lazy">
+        </button>
+        <div class="feature__text">
+          <p class="feature__num">III</p>
+          <h3 class="feature__title">Strata, Salt &amp; Iron</h3>
+          <p class="label">Oil, marble dust &amp; metal leaf · 120 × 90 cm · 2024</p>
+          <p>Built up and scraped back with a palette knife, band by band. Up close it reads like a cliff face; from across a room, like weather.</p>
+          <button class="link-btn" type="button" data-open="strata-salt-and-iron">Step closer <span aria-hidden="true">→</span></button>
+        </div>
+      </article>
+    </section>
+
+    <!-- C. Artist -->
+    <section class="artist" id="artist" aria-labelledby="artist-title">
+      <div class="artist__media">
+        <figure class="artist__main">
+          <img src="assets/img/artist-hand-900.webp" srcset="assets/img/artist-hand-900.webp 900w, assets/img/artist-hand-1600.webp 1600w" sizes="(min-width: 900px) 40vw, 92vw" alt="A painter's hand holding a fine brush against a white canvas on an easel" width="900" height="1350" loading="lazy">
+        </figure>
+        <figure class="artist__inset">
+          <img src="assets/img/studio-corner-900.webp" alt="A quiet studio corner: a wooden easel, a side table of brushes and baskets of paint tubes" width="900" height="1318" loading="lazy">
+        </figure>
+      </div>
+      <div class="artist__text">
+        <p class="label">Meet the artist</p>
+        <h2 id="artist-title" class="section-title">Ilse Varenne</h2>
+        <blockquote class="artist__quote">
+          <p>“I paint the part of a place that stays with you after you leave it: the light, the temperature, the quiet.”</p>
+        </blockquote>
+        <div class="artist__cols">
+          <div>
+            <h3 class="mini-title">Philosophy</h3>
+            <p>Every painting starts from something seen: a marsh at dusk, a reader by a window, peonies after dark. The finished work keeps the feeling of the place rather than its details.</p>
+          </div>
+          <div>
+            <h3 class="mini-title">Process</h3>
+            <p>She paints in layers over several weeks: a toned ground, a loose block-in, then slow building with brush and knife until the surface holds the light the way she remembers it.</p>
+          </div>
+          <div>
+            <h3 class="mini-title">The studio</h3>
+            <p>A small, north-lit room with two easels, a long table and no music. Several works are always in progress at once, so each one has time to settle between sessions.</p>
+          </div>
+        </div>
+        <p class="fine">Ilse Varenne is a fictional artist created for this Compass Digital concept. No real exhibitions or credentials are implied.</p>
+      </div>
+    </section>
+
+    <!-- D. Behind the Canvas -->
+    <section class="process" id="process" aria-labelledby="process-title">
+      <header class="section-head section-head--light">
+        <p class="label">Behind the canvas</p>
+        <h2 id="process-title" class="section-title">Made slowly, by hand, in layers</h2>
+        <p class="section-lede">Close enough to see the bristle marks. These details are shown at full resolution from the paintings in the exhibition.</p>
+      </header>
+      <div class="process__grid">
+        <figure class="pcard pcard--tall"><img src="assets/img/macro-strata-salt-and-iron.webp" alt="Detail of knife-laid ridges of salt white and rust paint" width="640" height="640" loading="lazy"><figcaption><span class="label">Knife work</span> Strata, Salt &amp; Iron, detail</figcaption></figure>
+        <figure class="pcard"><img src="assets/img/process-brushes-900.webp" alt="A white jar holding well-used paint brushes" width="900" height="1350" loading="lazy"><figcaption><span class="label">The brushes</span> Hog bristle for the block-in, sable for the last edges</figcaption></figure>
+        <figure class="pcard"><img src="assets/img/macro-night-garden-peonies.webp" alt="Detail of layered pink petal strokes on a dark green ground" width="640" height="640" loading="lazy"><figcaption><span class="label">Petal by petal</span> Night Garden, Peonies, detail</figcaption></figure>
+        <figure class="pcard pcard--wide"><img src="assets/img/process-brush-900.webp" alt="A paint brush loaded with orange and red paint dragged across white paper" width="900" height="600" loading="lazy"><figcaption><span class="label">First colour</span> A warm, loose block-in sets the temperature of every painting</figcaption></figure>
+        <figure class="pcard pcard--wide2"><img src="assets/img/macro-tidewater-hymn.webp" alt="Detail of thin horizontal strokes of peach and violet sky" width="640" height="640" loading="lazy"><figcaption><span class="label">Thin sky</span> Tidewater Hymn, detail</figcaption></figure>
+        <figure class="pcard pcard--tall"><img src="assets/img/process-palette-2-900.webp" alt="A wooden palette crowded with mixed colours and brushes" width="900" height="1200" loading="lazy"><figcaption><span class="label">The palette</span> Mixed fresh each session, never cleaned completely</figcaption></figure>
+        <figure class="pcard pcard--wide2"><img src="assets/img/macro-red-weather-rising.webp" alt="Detail of cadmium red paint dragged over a pale ground" width="640" height="640" loading="lazy"><figcaption><span class="label">Gesture</span> Red Weather Rising, detail</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- E. Art for your space -->
+    <section class="spaces" id="spaces" aria-labelledby="spaces-title">
+      <header class="section-head">
+        <p class="label">Art for your space</p>
+        <h2 id="spaces-title" class="section-title">How the work lives at home</h2>
+        <p class="section-lede">Each painting placed digitally in a real room at approximate scale, so you can judge size and presence before you ask about a piece.</p>
+      </header>
+      <div class="spaces__grid">
+        <figure class="space space--a">
+          <img src="assets/img/space-living-900.webp" srcset="assets/img/space-living-900.webp 900w, assets/img/space-living-1600.webp 1600w" sizes="(min-width: 900px) 60vw, 92vw" alt="A living room with a black sofa and white dresser; Red Weather Rising hangs above the sofa" width="900" height="601" loading="lazy">
+          <figcaption><span class="label">Living room</span><span class="space__work">Red Weather Rising · 120 × 100 cm</span><button class="link-btn" type="button" data-open="red-weather-rising">View work <span aria-hidden="true">→</span></button></figcaption>
+        </figure>
+        <figure class="space space--b">
+          <img src="assets/img/space-bedroom-900.webp" srcset="assets/img/space-bedroom-900.webp 900w, assets/img/space-bedroom-1600.webp 1600w" sizes="(min-width: 900px) 34vw, 92vw" alt="A calm bedroom with a grey headboard; Quiet Field No. 4 hangs on the white wall beside the bed" width="900" height="720" loading="lazy">
+          <figcaption><span class="label">Bedroom</span><span class="space__work">Quiet Field No. 4 · 90 × 120 cm</span><button class="link-btn" type="button" data-open="quiet-field-no-4">View work <span aria-hidden="true">→</span></button></figcaption>
+        </figure>
+        <figure class="space space--c">
+          <img src="assets/img/space-office-900.webp" srcset="assets/img/space-office-900.webp 900w, assets/img/space-office-1600.webp 1600w" sizes="(min-width: 900px) 30vw, 92vw" alt="A sunlit home office with a wooden desk; Lemon Grove Pattern hangs on the wall by the window" width="900" height="1125" loading="lazy">
+          <figcaption><span class="label">Home office</span><span class="space__work">Lemon Grove Pattern · 75 × 100 cm</span><button class="link-btn" type="button" data-open="lemon-grove-pattern">View work <span aria-hidden="true">→</span></button></figcaption>
+        </figure>
+        <figure class="space space--d">
+          <img src="assets/img/space-gallery-900.webp" srcset="assets/img/space-gallery-900.webp 900w, assets/img/space-gallery-1600.webp 1600w" sizes="(min-width: 900px) 64vw, 92vw" alt="A bright white gallery-style room; The Long Afternoon hangs alone on a long wall" width="900" height="600" loading="lazy">
+          <figcaption><span class="label">Gallery-style room</span><span class="space__work">The Long Afternoon · 200 × 100 cm</span><button class="link-btn" type="button" data-open="the-long-afternoon">View work <span aria-hidden="true">→</span></button></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- F. Final CTA -->
+    <section class="final" aria-labelledby="final-title">
+      <div class="final__light" aria-hidden="true"></div>
+      <h2 id="final-title" class="final__title"><span class="line">Find the piece</span> <span class="line">that <em>speaks to you.</em></span></h2>
+      <a class="btn btn--brass" href="#gallery" data-explore>Explore the Collection</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__brand">
+      <p class="brand brand--footer"><span class="brand__mark" aria-hidden="true">SV</span><span class="brand__name">Salle Varenne</span></p>
+      <p>Original paintings by Ilse Varenne, available directly from the studio.</p>
+    </div>
+    <nav class="footer__nav" aria-label="Footer">
+      <div>
+        <h3 class="mini-title">Gallery</h3>
+        <ul>
+          <li><a href="#gallery">Walk the exhibition</a></li>
+          <li><button class="link-plain" type="button" data-open-index aria-haspopup="dialog">All twelve works</button></li>
+          <li><a href="#collection">Signature works</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="mini-title">Studio</h3>
+        <ul>
+          <li><a href="#artist">Artist story</a></li>
+          <li><a href="#process">Behind the canvas</a></li>
+          <li><a href="#spaces">Art for your space</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="mini-title">Contact</h3>
+        <ul>
+          <li><button class="link-plain" type="button" data-open-cart aria-haspopup="dialog">Your cart</button></li>
+          <li data-contact-line>Order requests go to the studio by WhatsApp or email from the checkout.</li>
+        </ul>
+      </div>
+    </nav>
+    <div class="footer__base">
+      <p>© 2026 Salle Varenne. All rights reserved.</p>
+      <p class="footer__note">An illustrative concept by <a href="https://compassdigital.space" rel="noopener">Compass Digital</a>, not a real operating art store. The artist, artworks and prices are fictional. Paintings are original digital renderings made for this concept; room and studio photographs are from Unsplash (see CREDITS.md).</p>
+    </div>
+  </footer>
+
+  <!-- Artwork focus view -->
+  <div class="focus" data-focus role="dialog" aria-modal="true" aria-labelledby="focus-title" hidden>
+    <div class="focus__veil" data-focus-close></div>
+    <div class="focus__inner">
+      <div class="focus__stage">
+        <span class="focus__light" aria-hidden="true"></span>
+        <div class="focus__frame" data-focus-frame><img data-focus-img alt=""></div>
+      </div>
+      <div class="focus__info" data-focus-info>
+        <p class="label focus__count">No. <span data-focus-num>01</span> / 12 · <span data-focus-cat></span></p>
+        <h2 class="focus__title" id="focus-title" data-focus-title></h2>
+        <p class="focus__artist">Ilse Varenne</p>
+        <dl class="specs">
+          <div><dt>Medium</dt><dd data-focus-medium></dd></div>
+          <div><dt>Dimensions</dt><dd data-focus-dims></dd></div>
+          <div><dt>Year</dt><dd data-focus-year></dd></div>
+          <div><dt>Availability</dt><dd data-focus-stock></dd></div>
+        </dl>
+        <p class="focus__desc" data-focus-desc></p>
+        <p class="focus__price" data-focus-price></p>
+        <div class="buy">
+          <div class="qty" role="group" aria-label="Quantity">
+            <button type="button" data-qty-minus aria-label="Decrease quantity">−</button>
+            <output data-qty-value aria-live="polite">1</output>
+            <button type="button" data-qty-plus aria-label="Increase quantity">+</button>
+          </div>
+          <button class="btn btn--brass" type="button" data-add>Add to Cart</button>
+          <button class="btn btn--line" type="button" data-buy>Buy Now</button>
+        </div>
+        <p class="buy__note" data-buy-note aria-live="polite"></p>
+      </div>
+      <div class="focus__nav">
+        <button class="icon-btn" type="button" data-focus-prev aria-label="Previous artwork"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="icon-btn" type="button" data-focus-next aria-label="Next artwork"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <button class="close-btn" type="button" data-focus-close aria-label="Close and return to the gallery"><span aria-hidden="true">×</span><span class="close-btn__txt">Back to gallery</span></button>
+    </div>
+  </div>
+
+  <!-- All works index -->
+  <div class="sheet" data-index role="dialog" aria-modal="true" aria-labelledby="index-title" hidden>
+    <div class="sheet__veil" data-index-close></div>
+    <div class="sheet__panel sheet__panel--index">
+      <div class="sheet__head">
+        <h2 class="sheet__title" id="index-title">All twelve works</h2>
+        <button class="close-btn close-btn--dark" type="button" data-index-close aria-label="Close list"><span aria-hidden="true">×</span></button>
+      </div>
+      <ol class="index-grid" data-index-grid></ol>
+    </div>
+  </div>
+
+  <!-- Cart -->
+  <div class="sheet" data-cart role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+    <div class="sheet__veil" data-cart-close></div>
+    <div class="sheet__panel sheet__panel--cart">
+      <div class="sheet__head">
+        <h2 class="sheet__title" id="cart-title">Your cart</h2>
+        <button class="close-btn close-btn--dark" type="button" data-cart-close aria-label="Close cart"><span aria-hidden="true">×</span></button>
+      </div>
+      <ul class="cart-list" data-cart-list></ul>
+      <p class="cart-empty" data-cart-empty>Your cart is empty. Walk the gallery and select a painting to begin.</p>
+      <div class="cart-foot" data-cart-foot>
+        <p class="cart-sub"><span>Subtotal</span><strong data-cart-subtotal></strong></p>
+        <p class="fine">Prices are for the artwork only. Delivery is arranged and quoted by the artist after you send your request.</p>
+        <button class="btn btn--brass btn--block" type="button" data-checkout>Proceed to checkout</button>
+        <button class="btn btn--line btn--dark btn--block" type="button" data-cart-close>Continue browsing</button>
+      </div>
+      <p class="visually-hidden" aria-live="polite" data-cart-status></p>
+    </div>
+  </div>
+
+  <!-- Checkout request -->
+  <div class="sheet sheet--center" data-checkout-sheet role="dialog" aria-modal="true" aria-labelledby="checkout-title" hidden>
+    <div class="sheet__veil" data-checkout-close></div>
+    <div class="sheet__panel sheet__panel--checkout">
+      <div class="sheet__head">
+        <h2 class="sheet__title" id="checkout-title">Order request</h2>
+        <button class="close-btn close-btn--dark" type="button" data-checkout-close aria-label="Close checkout"><span aria-hidden="true">×</span></button>
+      </div>
+      <div class="checkout">
+        <div class="checkout__main">
+          <form class="form" data-form novalidate>
+            <p class="checkout__intro">Send your selection to the artist. She will reply personally to confirm availability, payment and delivery. <strong>No payment is taken on this website.</strong></p>
+            <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" required><p class="field__err" id="f-name-err"></p></div>
+            <div class="field-row">
+              <div class="field"><label for="f-email">Email address</label><input id="f-email" name="email" type="email" autocomplete="email" required><p class="field__err" id="f-email-err"></p></div>
+              <div class="field"><label for="f-phone">Phone number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required><p class="field__err" id="f-phone-err"></p></div>
+            </div>
+            <div class="field"><label for="f-address">Delivery address</label><input id="f-address" name="address" autocomplete="street-address" required><p class="field__err" id="f-address-err"></p></div>
+            <div class="field-row">
+              <div class="field"><label for="f-city">City</label><input id="f-city" name="city" autocomplete="address-level2" required><p class="field__err" id="f-city-err"></p></div>
+              <div class="field"><label for="f-country">Country</label><input id="f-country" name="country" autocomplete="country-name" required><p class="field__err" id="f-country-err"></p></div>
+            </div>
+            <div class="field"><label for="f-notes">Order notes <span class="opt">(optional)</span></label><textarea id="f-notes" name="notes" rows="3" placeholder="Framing questions, preferred delivery timing, anything else"></textarea></div>
+            <button class="btn btn--brass btn--block" type="submit">Prepare my order request</button>
+          </form>
+          <div class="handoff" data-handoff hidden>
+            <h3 class="mini-title">Your request is ready to send</h3>
+            <p>Check the message below and edit anything you like. It is sent only when you press send in WhatsApp or your email app.</p>
+            <label class="visually-hidden" for="handoff-text">Order request message</label>
+            <textarea id="handoff-text" data-handoff-text rows="12"></textarea>
+            <div class="handoff__btns">
+              <a class="btn btn--brass" data-wa href="#" target="_blank" rel="noopener">Send via WhatsApp</a>
+              <a class="btn btn--line btn--dark" data-mail href="#">Send by email instead</a>
+            </div>
+            <p class="fine" data-config-note></p>
+            <p class="handoff__status" data-handoff-status aria-live="polite"></p>
+            <button class="link-btn link-btn--dark" type="button" data-edit>← Edit my details</button>
+          </div>
+        </div>
+        <aside class="summary" aria-labelledby="summary-title">
+          <h3 class="mini-title" id="summary-title">Order summary</h3>
+          <ul class="summary__list" data-summary-list></ul>
+          <p class="cart-sub"><span>Subtotal</span><strong data-summary-subtotal></strong></p>
+          <p class="fine"><strong>Delivery:</strong> not included. Packing, shipping method and cost depend on the work and your address, and the artist will confirm them with you before anything is paid.</p>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="script.js?v=2" defer></script>
+</body>
+</html>
