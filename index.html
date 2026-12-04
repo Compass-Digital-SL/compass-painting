@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@0;1&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -92,20 +92,26 @@
         </div>
       </div>
 
-      <!-- Flat gallery: mobile, reduced motion, and no-3D fallback -->
+      <!-- Mobile exhibition (scroll story); also the reduced-motion and no-3D gallery -->
       <div class="flat" data-flat>
-        <div class="flat__head">
-          <p class="label">Exhibition · 2024–2025</p>
-          <p class="flat__title">The Long Room</p>
-          <p class="flat__text">Twelve paintings by Ilse Varenne. Swipe along the wall, and tap any work to step closer.</p>
+        <div class="story-intro" data-story-intro>
+          <div class="story-intro__stage">
+            <div class="story-intro__view" aria-hidden="true"><div class="story-intro__room" data-room></div></div>
+            <div class="story-intro__text" data-intro-text>
+              <p class="label">Exhibition · 2024–2025</p>
+              <p class="flat__title">The Long Room</p>
+              <p class="flat__text">Twelve original paintings by Ilse Varenne, hung along two walls. Keep scrolling to walk the room, and tap any work to step closer.</p>
+            </div>
+            <span class="story-intro__cue" data-intro-cue aria-hidden="true">Scroll to enter</span>
+            <span class="story-intro__dark" data-intro-dark aria-hidden="true"></span>
+          </div>
         </div>
-        <ol class="flat__track" data-flat-track aria-label="Artworks in the exhibition"></ol>
-        <div class="flat__ctrl">
-          <button class="icon-btn icon-btn--dark" type="button" data-flat-prev aria-label="Previous artwork"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <p class="label" aria-live="polite">Exhibition <span data-flat-index>01</span> / 12</p>
-          <button class="icon-btn icon-btn--dark" type="button" data-flat-next aria-label="Next artwork"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <ol class="story" data-flat-track aria-label="Artworks in the exhibition"></ol>
+        <div class="story-end">
+          <p class="label">End of the room</p>
+          <p class="story-end__title">Twelve works, all originals.</p>
+          <button class="btn btn--line flat__all" type="button" data-open-index aria-haspopup="dialog">See all twelve works</button>
         </div>
-        <button class="btn btn--line btn--dark flat__all" type="button" data-open-index aria-haspopup="dialog">See all twelve works</button>
       </div>
       <noscript><p class="noscript">The walk-through gallery needs JavaScript. You can still read about the artist and her process below.</p></noscript>
     </section>
@@ -400,6 +406,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-  <script src="script.js?v=2" defer></script>
+  <script src="script.js?v=3" defer></script>
 </body>
 </html>

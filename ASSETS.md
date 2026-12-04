@@ -29,6 +29,7 @@ To regenerate: `cd tools/painting-generator && python3 works.py 1800` (numpy and
 |---|---|---|
 | artist-hand-1600/900, studio-corner-1600/900 | Meet the artist | Unsplash; no face shown, so no real person stands in for the fictional artist |
 | macro-*.webp (640²) | Behind the canvas | 1:1 crops from the original paintings |
+| limewash.webp (2048 × 1536, tileable) | Gallery walls (desktop corridor and mobile walk) | Original limewash plaster texture, generated with `tools/painting-generator/limewash.py` (`python3 limewash.py 1.0 out.webp`) |
 | process-brush / process-brushes / process-palette-2 (1600/900) | Behind the canvas | Unsplash; no third-party artworks shown |
 | space-living / bedroom / office / gallery (1600/900) | Art for your space | Unsplash rooms with an original painting placed digitally, labelled on the page as a visualisation |
 

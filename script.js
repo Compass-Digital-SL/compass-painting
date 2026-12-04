@@ -109,31 +109,142 @@ const ARTWORKS = [
   window.addEventListener('scroll', onScrollHeader, { passive: true });
   onScrollHeader();
 
-  /* ---------------- Flat gallery (mobile / reduced motion) ---------------- */
+  /* ---------------- Mobile exhibition: scroll story (also the reduced-motion / no-3D gallery) ---------------- */
+  const flat = $('[data-flat]');
   const track = $('[data-flat-track]');
   track.innerHTML = ARTWORKS.map((a, i) => {
     const [w, h] = imgSize(a);
-    return `<li class="slide" data-slide="${i}">
-      <div class="slide__wall">
-        <button class="slide__btn" type="button" data-open="${a.id}" aria-label="View ${a.title}">
-          <span class="work__frame" style="--fc:${a.frame[0]};--fw:${Math.round(a.frame[1] * .6)}px"><img src="${src(a.id)}" alt="${a.title}, ${a.medium.toLowerCase()}, ${a.year}" width="${w}" height="${h}" loading="lazy" decoding="async"></span>
-        </button>
-      </div>
-      <div class="slide__plaque">
-        <span class="label">No. ${pad2(i + 1)} · ${a.cat}</span>
-        <b>${a.title}</b>
-        <span class="slide__meta">${a.medium}, ${a.w} × ${a.h} cm, ${a.year}</span>
-        <span class="slide__price">${money.format(a.price)}</span>
+    const side = i % 2 ? 'r' : 'l';
+    return `<li class="scene scene--${side}" data-scene="${i}">
+      <div class="scene__stage">
+        <div class="scene__room" aria-hidden="true"></div>
+        <div class="scene__wall" data-s-wall>
+          <span class="scene__plaster" data-s-plaster></span>
+          <span class="scene__smudge" data-s-smudge></span>
+          <span class="scene__beam" data-s-beam></span>
+          <span class="scene__skirt"></span>
+          <div class="scene__art" data-s-art>
+            <button class="scene__btn" type="button" data-open="${a.id}" aria-label="Step closer to ${a.title}" style="--ar:${(a.w / a.h).toFixed(4)}">
+              <span class="work__frame" style="--fc:${a.frame[0]};--fw:${Math.max(6, Math.round(a.frame[1] * .55))}px"><img src="${src(a.id)}" alt="${a.title}, ${a.medium.toLowerCase()}, ${a.year}" width="${w}" height="${h}" loading="lazy" decoding="async"><span class="scene__veil" data-s-veil></span></span>
+            </button>
+          </div>
+        </div>
+        <div class="scene__cap" data-s-cap>
+          <p class="label scene__no" data-s-line>No. ${pad2(i + 1)} / ${N} · ${a.cat}</p>
+          <h3 class="scene__title" data-s-line>${a.title}</h3>
+          <p class="scene__artist" data-s-line><em>${CONFIG.artistName}</em>, ${a.year}</p>
+          <p class="scene__meta" data-s-line>${a.medium} · ${dims(a)}</p>
+          <p class="scene__desc" data-s-line>${a.desc}</p>
+          <div class="scene__buy" data-s-line>
+            <span class="scene__price">${money.format(a.price)}</span>
+            <button class="btn btn--line scene__more" type="button" data-open="${a.id}">Details</button>
+            <button class="btn btn--brass scene__add" type="button" data-quick-add="${a.id}">Add to cart</button>
+          </div>
+        </div>
+        <span class="scene__dim" data-s-dim aria-hidden="true"></span>
       </div>
     </li>`;
   }).join('');
-  const flatIndex = $('[data-flat-index]');
-  const slideStep = () => { const s = track.children[0]; return s ? s.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 20) : 1; };
-  const flatCurrent = () => Math.max(0, Math.min(N - 1, Math.round(track.scrollLeft / slideStep())));
-  track.addEventListener('scroll', () => { flatIndex.textContent = pad2(flatCurrent() + 1); }, { passive: true });
-  const flatGo = (i) => track.scrollTo({ left: Math.max(0, Math.min(N - 1, i)) * slideStep(), behavior: reduceMQ.matches ? 'auto' : 'smooth' });
-  $('[data-flat-prev]').addEventListener('click', () => flatGo(flatCurrent() - 1));
-  $('[data-flat-next]').addEventListener('click', () => flatGo(flatCurrent() + 1));
+
+  const setCap = () => $$('.scene', track).forEach((sc) => sc.style.setProperty('--cap', `${$('[data-s-cap]', sc).offsetHeight}px`));
+  setCap();
+  window.addEventListener('resize', setCap, { passive: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { setCap(); if (hasGsap()) ScrollTrigger.refresh(); });
+
+  // Opening room: a small CSS 3D corridor the visitor walks into
+  const room = $('[data-room]');
+  const RM = { HW: 240, top: -330, bot: 370, SEG: 600, n: 4, z0: -200, PERSP: 600 };
+  (() => {
+    const H = RM.bot - RM.top, FW = 2 * RM.HW - 8, R = 2, midY = (RM.top + RM.bot) / 2;
+    const pl = (x, y, z, extra = '') => `transform:translate3d(${x}px,${y}px,${z}px) ${extra} translate(-50%,-50%)`;
+    let html = '';
+    for (let k = 0; k < RM.n; k++) {
+      const near = RM.z0 - k * RM.SEG, zc = near - RM.SEG / 2, len = RM.SEG + 1;
+      const shade = (k / RM.n * .55).toFixed(2);
+      [-1, 1].forEach((s) => {
+        html += `<span class="rw" data-near="${near}" style="width:${len / R}px;height:${H / R}px;--sh:${shade};background-position:0 0,0 0,${(-k * RM.SEG / R).toFixed(1)}px 0;${pl(s * RM.HW, midY, zc, `rotateY(${s * -90}deg) scale(${R})`)}"></span>`;
+      });
+      html += `<span class="rf" data-near="${near}" style="width:${FW}px;height:${len}px;${pl(0, RM.bot, zc, 'rotateX(90deg)')}"></span>`;
+      html += `<span class="rc" data-near="${near}" style="width:${FW}px;height:${len}px;${pl(0, RM.top, zc, 'rotateX(-90deg)')}"></span>`;
+    }
+    const zEnd = RM.z0 - RM.n * RM.SEG;
+    html += `<span class="re" style="width:${FW}px;height:${H - 8}px;${pl(0, midY, zEnd)}"></span>`;
+    ARTWORKS.slice(0, 6).forEach((a, i) => {
+      const s = i % 2 ? 1 : -1, z = RM.z0 - 380 - Math.floor(i / 2) * 640;
+      const ph = 150, pw = Math.round(ph * a.w / a.h);
+      html += `<span class="rp" data-near="${z + pw / 2}" style="width:${pw}px;height:${ph}px;--fc:${a.frame[0]};${pl(s * (RM.HW - 6), -10, z, `rotateY(${s * -90}deg)`)}"><img src="${src(a.id)}" alt="" width="${pw}" height="${ph}" loading="lazy" decoding="async"></span>`;
+    });
+    room.innerHTML = html;
+  })();
+  const roomParts = $$('[data-near]', room).map((el) => ({ el, near: +el.dataset.near, hidden: false }));
+  function setWalk(walk) {
+    const sc = Math.max(.8, Math.min(1.6, room.parentElement.clientWidth / 390));
+    for (const p of roomParts) {
+      const hide = p.near + walk > RM.PERSP - 90;
+      if (hide !== p.hidden) { p.hidden = hide; p.el.style.display = hide ? 'none' : ''; }
+    }
+    room.style.transform = `scale3d(${sc},${sc},${sc}) translate3d(0,0,${walk}px)`;
+  }
+  setWalk(0);
+  window.addEventListener('resize', () => { if (!root.classList.contains('is-story')) setWalk(0); }, { passive: true });
+
+  // Quick add from a scene caption, confirmed in the cart drawer
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-quick-add]');
+    if (!b) return;
+    const id = b.getAttribute('data-quick-add');
+    if (inCart(id) < BY_ID[id].stock) { setQty(id, inCart(id) + 1); bumpCount(); }
+    openCart(b);
+  });
+
+  function initStory() {
+    root.classList.add('is-story');
+    const triggers = [];
+    // Opening: walk into the room
+    const intro = $('[data-story-intro]');
+    const introText = $('[data-intro-text]');
+    const walkObj = { w: 0 };
+    const tl0 = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: intro, start: 'top top', end: 'bottom bottom', scrub: .8 } });
+    tl0.to(walkObj, { w: 1650, duration: 1, ease: 'power1.inOut', onUpdate: () => setWalk(walkObj.w) }, 0)
+      .to(introText, { autoAlpha: 0, y: -50, duration: .3 }, .12)
+      .fromTo('[data-intro-cue]', { autoAlpha: 1 }, { autoAlpha: 0, duration: .1 }, 0)
+      .to('[data-intro-dark]', { opacity: 1, duration: .22 }, .78);
+    triggers.push(tl0.scrollTrigger);
+
+    $$('.scene', track).forEach((scene) => {
+      const left = scene.classList.contains('scene--l');
+      const q = (s) => $(s, scene);
+      const wall = q('[data-s-wall]'), art = q('[data-s-art]'), cap = q('[data-s-cap]');
+      const lines = $$('[data-s-line]', scene);
+      const capShift = () => cap.offsetHeight / 2;
+      gsap.set(wall, { transformOrigin: left ? '0% 50%' : '100% 50%' });
+      const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: scene, start: 'top bottom', end: 'bottom bottom', scrub: .7, invalidateOnRefresh: true } });
+      // 1. arrival: the wall swings round from the side of the room as you walk up to it
+      tl.fromTo(wall, { rotateY: left ? 38 : -38 }, { rotateY: left ? 7 : -7, duration: .34, ease: 'power1.out' }, 0)
+        .fromTo(q('[data-s-plaster]'), { xPercent: left ? -14 : 14 }, { xPercent: left ? 10 : -10, duration: 1 }, 0)
+        .fromTo(q('[data-s-smudge]'), { xPercent: left ? 18 : -18, opacity: .62 }, { xPercent: left ? -16 : 16, opacity: .34, duration: 1 }, 0)
+        .fromTo(art, { scale: .82, y: () => capShift() }, { scale: .96, y: () => capShift(), duration: .34, ease: 'power1.out' }, 0)
+        .fromTo(q('[data-s-veil]'), { opacity: .72 }, { opacity: 0, duration: .3 }, .1)
+        .fromTo(q('[data-s-beam]'), { opacity: 0 }, { opacity: 1, duration: .26 }, .14)
+      // 2. closer inspection: the wall squares up and the painting comes towards you
+        .to(wall, { rotateY: 0, duration: .2, ease: 'sine.inOut' }, .34)
+        .to(art, { scale: 1.1, duration: .2, ease: 'sine.inOut' }, .34)
+      // 3. the label: painting settles above its caption, which arrives line by line
+        .to(art, { scale: 1, y: 0, duration: .22, ease: 'sine.inOut' }, .56)
+        .fromTo(lines, { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: .1, stagger: .03, ease: 'power2.out' }, .6);
+      // 4. a held pause (.86 → 1), then the next wall slides over this one
+      triggers.push(tl.scrollTrigger);
+      const ex = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: scene, start: 'bottom bottom', end: 'bottom 20%', scrub: .7 } });
+      ex.to(q('[data-s-dim]'), { opacity: .82, duration: 1 }, 0).to(art, { scale: .94, duration: 1 }, 0);
+      triggers.push(ex.scrollTrigger);
+    });
+    return () => {
+      triggers.forEach((t) => t && t.kill());
+      root.classList.remove('is-story');
+      gsap.set([introText, '[data-intro-cue]', '[data-intro-dark]', ...$$('[data-s-wall], [data-s-art], [data-s-plaster], [data-s-smudge], [data-s-veil], [data-s-beam], [data-s-line], [data-s-dim]', track)], { clearProps: 'all' });
+      setWalk(0);
+    };
+  }
 
   /* ---------------- Index of all works ---------------- */
   $('[data-index-grid]').innerHTML = ARTWORKS.map((a, i) => `<li><button type="button" data-open="${a.id}" data-from-index>
@@ -170,62 +281,110 @@ const ARTWORKS = [
     const cy = 30;                    // painting centre line, slightly below eye level
     const SP = wide ? 1150 : 1000;    // distance between consecutive works (alternating walls)
     const z0 = 1900;
-    const VIEW = wide ? 700 : 660;  // how far in front of a work the visitor stops
-    const works = ARTWORKS.map((a, i) => ({ a, i, side: i % 2 === 0 ? -1 : 1, z: -(z0 + i * SP) }));
+    const VIEW = wide ? 700 : 660;    // how far in front of a work the visitor stops
+    const works = ARTWORKS.map((a, i) => ({ a, i, side: i % 2 === 0 ? -1 : 1, z: -(z0 + i * SP), pw: a.w * KA, ph: a.h * KA }));
     const zEnd = works[N - 1].z - 1500;
     const zStart = 700;
     const L = zStart - zEnd;
-    const zMid = (zStart + zEnd) / 2;
     const H = floorY - ceilY;
     const midY = (floorY + ceilY) / 2;
     const D = -(zEnd + 1750);         // total walking distance
     works.forEach((w) => { w.v = w.z + VIEW; w.p = -w.v / D; });
 
     const pl = (x, y, z, extra = '') => `translate3d(${x}px, ${y}px, ${z}px) ${extra} translate(-50%, -50%)`;
+    const f = (n) => n.toFixed(1);
+    /* Rendering budget. Browsers rasterise every perspective-transformed layer at its full CSS
+       size × device pixel ratio, however far away it is, so a long textured corridor quickly
+       exhausts the GPU tile budget; tiles then arrive late as blank or grey blocks.
+       - Walls are drawn at 1/R resolution and scaled up: the plaster and light washes are soft,
+         so nothing is lost, and the cost drops by R².
+       - Floor and ceiling are plain colours, which cost no tiles at all.
+       - Paintings are their own full-resolution layers, set a few px off the wall.
+       - Floor, ceiling and end wall stop short of the side walls: planes that share an edge are
+         split and depth-sorted badly (dark slabs across the walls). */
+    const R = 3;
+    const FW = 2 * HW - 8;
+    const shadeAt = (z) => Math.min(.5, Math.max(0, (zStart - z - 2600) / 20000));
+    const SEG = 500;
     let html = '';
-    // Surfaces are split into segments: very large 3D layers are not rasterised reliably by browsers.
-    const SEG = 700, nSeg = Math.ceil(L / SEG);
-    for (let k = 0; k < nSeg; k++) {
-      const len = Math.min(SEG, L - k * SEG) + 2;
-      const zc = zStart - k * SEG - len / 2;
-      const sh = (z) => Math.min(.45, Math.max(0, (zStart - z - 2400) / 22000)).toFixed(3);
-      const a0 = sh(zStart - k * SEG), a1 = sh(zStart - k * SEG - len);
-      const segAttr = `data-seg="${(zStart - k * SEG - len).toFixed(0)}"`;
-      html += `<div class="wall wall--l" ${segAttr} style="width:${len}px;height:${H}px;transform:${pl(-HW, midY, zc, 'rotateY(90deg)')}"><span class="wall__shade" style="background:linear-gradient(90deg, rgba(12,11,10,${a0}), rgba(12,11,10,${a1}))"></span></div>`;
-      html += `<div class="wall wall--r" ${segAttr} style="width:${len}px;height:${H}px;transform:${pl(HW, midY, zc, 'rotateY(-90deg)')}"><span class="wall__shade" style="background:linear-gradient(90deg, rgba(12,11,10,${a1}), rgba(12,11,10,${a0}))"></span></div>`;
-      html += `<div class="floor" ${segAttr} style="width:${2 * HW}px;height:${len}px;transform:${pl(0, floorY, zc, 'rotateX(90deg)')}"></div>`;
-      html += `<div class="ceiling" ${segAttr} style="width:${2 * HW}px;height:${len}px;transform:${pl(0, ceilY, zc, 'rotateX(-90deg)')}"></div>`;
+
+    const wallBg = (side, cur, nxt) => {
+      // all values in the wall's own (1/R) pixels; positions are in corridor coordinates so
+      // neighbouring strips join without a seam
+      const lx = (z) => (side < 0 ? cur - z : z - nxt) / R;
+      const u0 = (side < 0 ? zStart - cur : nxt - zEnd) / R;
+      const near = works.filter((w) => w.side === side && w.z - w.pw / 2 - 1700 < cur && w.z + w.pw / 2 + 1700 > nxt);
+      const wash = near.map((w) => {
+        const x = f(lx(w.z)), top = (cy - ceilY - w.ph / 2) / R;
+        return `radial-gradient(${f((w.pw * .62 + 170) / R)}px ${f((w.ph * .5 + 150) / R)}px at ${x}px ${f(top - 40 / R)}px, rgba(255,240,214,.6), rgba(255,236,204,.2) 55%, rgba(255,236,204,0) 100%), `
+             + `radial-gradient(${f((w.pw * 1.05 + 420) / R)}px ${f((w.ph * 1.25 + 360) / R)}px at ${x}px ${f(top + w.ph * .35 / R)}px, rgba(255,232,196,.34), rgba(255,232,196,0) 100%)`;
+      });
+      const a0 = shadeAt(cur).toFixed(3), a1 = shadeAt(nxt).toFixed(3);
+      const shade = side < 0 ? `linear-gradient(90deg, rgba(14,12,10,${a0}), rgba(14,12,10,${a1}))` : `linear-gradient(90deg, rgba(14,12,10,${a1}), rgba(14,12,10,${a0}))`;
+      const nL = 2 + near.length * 2;
+      return {
+        style: `background-image:${[shade, ...wash, 'var(--wall-occl)', 'var(--wall-plaster)'].join(', ')};`
+          + `background-position:${[...Array(nL).fill('0 0'), `${f(-u0)}px 0`].join(', ')};`
+          + `background-repeat:${[...Array(nL).fill('no-repeat'), 'repeat'].join(', ')};`
+          + `background-size:${[...Array(nL).fill('100% 100%'), `${f(2048 / R)}px ${f(1536 / R)}px`].join(', ')};`
+      };
+    };
+
+    for (let cur = zStart; cur > zEnd + 1; cur -= SEG) {
+      const nxt = Math.max(zEnd, cur - SEG), len = cur - nxt, zc = (cur + nxt) / 2;
+      for (const side of [-1, 1]) {
+        const bg = wallBg(side, cur, nxt);
+        html += `<div class="wall" data-fade data-far="${f(nxt)}" data-near="${f(cur)}" data-kind="${side < 0 ? 'l' : 'r'}" style="width:${f((len + 1) / R)}px;height:${f(H / R)}px;${bg.style}transform:${pl(side * HW, midY, zc, (side < 0 ? 'rotateY(90deg)' : 'rotateY(-90deg)') + ` scale(${R})`)}"></div>`;
+      }
+      html += `<div class="floor" data-fade data-far="${f(nxt)}" data-near="${f(cur)}" data-kind="f" style="width:${FW}px;height:${len + 1}px;transform:${pl(0, floorY, zc, 'rotateX(90deg)')}"></div>`;
+      html += `<div class="ceiling" data-fade data-far="${f(nxt)}" data-near="${f(cur)}" data-kind="f" style="width:${FW}px;height:${len + 1}px;transform:${pl(0, ceilY, zc, 'rotateX(-90deg)')}"></div>`;
+      for (const lx of [-.62 * HW, .62 * HW]) {
+        html += `<div class="ceiling__light" data-fade data-far="${f(nxt)}" data-near="${f(cur)}" data-kind="f" style="width:10px;height:${len - 40}px;transform:${pl(lx, ceilY + 2, zc, 'rotateX(-90deg)')}"></div>`;
+      }
     }
-    html += `<div class="endwall" style="width:${2 * HW}px;height:${H}px;transform:${pl(0, midY, zEnd)}"><div><p class="endwall__label">${CONFIG.galleryName}</p><p class="endwall__text">Thank you for<br>walking the room</p></div></div>`;
+    html += `<div class="endwall" style="width:${FW}px;height:${H - 8}px;transform:${pl(0, midY, zEnd)}"><div><p class="endwall__label">${CONFIG.galleryName}</p><p class="endwall__text">Thank you for<br>walking the room</p></div></div>`;
+    // Paintings stand 24 px (about a frame depth) off the wall: planes only a few px apart are
+    // depth-sorted unreliably at these distances, and the wall would cut into the painting.
     works.forEach((w) => {
-      const a = w.a, pw = a.w * KA, ph = a.h * KA;
+      const a = w.a;
       const rot = w.side < 0 ? 'rotateY(90deg)' : 'rotateY(-90deg)';
-      const x = w.side * HW + (w.side < 0 ? 2 : -2);
-      const frame = `<span class="work__frame" style="--fc:${a.frame[0]};--fw:${a.frame[1]}px"><img src="${src(a.id)}" alt="" width="${imgSize(a)[0]}" height="${imgSize(a)[1]}" decoding="async"></span>`;
-      html += `<button class="work" type="button" tabindex="-1" data-open="${a.id}" data-work="${w.i}" aria-label="View ${a.title}" style="width:${pw}px;height:${ph}px;transform:${pl(x, cy, w.z, rot)}">
-        <span class="work__light"></span>${frame}<span class="work__fog"></span>
-        <span class="work__plaque"><span>No. ${pad2(w.i + 1)}</span><b>${a.title}</b>${a.medium}, ${a.year}<i>${money.format(a.price)}</i></span>
+      const x = w.side * (HW - 24);
+      // spotlight bloom: its own low-resolution layer between wall and painting, so brightening
+      // it is a pure compositor opacity change (no repaint while walking)
+      const gw = w.pw * 1.24 + 380, gh = w.ph * 1.8 + 420, k = w.side < 0 ? 'l' : 'r', RG = 6, RP = 1.6, RR = 4;
+      html += `<div class="glow" data-glow="${w.i}" data-far="${f(w.z - gw / 2)}" data-near="${f(w.z + gw / 2)}" data-kind="${k}" style="width:${f(gw / RG)}px;height:${f(gh / RG)}px;transform:${pl(w.side * (HW - 12), cy - w.ph * .1 + 20, w.z, rot + ` scale(${RG})`)}"></div>`;
+      html += `<button class="work work--${w.side < 0 ? 'l' : 'r'}" type="button" tabindex="-1" data-open="${a.id}" data-work="${w.i}" data-far="${f(w.z - w.pw / 2 - 330)}" data-near="${f(w.z + w.pw / 2 + 10)}" data-kind="${w.side < 0 ? 'l' : 'r'}" aria-label="View ${a.title}" style="width:${f(w.pw / RP)}px;height:${f(w.ph / RP)}px;transform:${pl(x, cy, w.z, rot + ` scale(${RP})`)}">
+        <span class="work__frame" style="--fc:${a.frame[0]};--fw:${f(a.frame[1] / RP)}px"><img src="${src(a.id)}" alt="" width="${imgSize(a)[0]}" height="${imgSize(a)[1]}" decoding="async"></span>
+        <span class="work__plaque" style="zoom:${(1 / RP).toFixed(4)}"><span>No. ${pad2(w.i + 1)}</span><b>${a.title}</b>${a.medium}, ${a.year}<i>${money.format(a.price)}</i></span>
       </button>`;
-      html += `<div class="work-ref" aria-hidden="true" style="width:${pw}px;height:${ph}px;transform:${pl(x, 2 * floorY - cy, w.z, rot + ' scaleY(-1)')}"><img src="${src(a.id)}" alt="" decoding="async"></div>`;
+      // reflection below the (semi-transparent) floor, where no wall is
+      html += `<div class="work-ref" data-ref="${w.i}" aria-hidden="true" data-far="${f(w.z - w.pw / 2)}" data-near="${f(w.z + w.pw / 2)}" data-kind="${w.side < 0 ? 'l' : 'r'}" style="width:${f(w.pw / RR)}px;height:${f(w.ph / RR)}px;transform:${pl(x, 2 * floorY - cy, w.z, rot + ` scale(${RR}, -${RR})`)}"><img src="${src(a.id)}" alt="" decoding="async"></div>`;
     });
     world.innerHTML = html;
-    corr.els = $$('.work', world);
-    corr.segs = $$('[data-seg]', world).map((el) => ({ el, far: +el.dataset.seg, side: el.classList.contains('wall--l') ? -1 : el.classList.contains('wall--r') ? 1 : 0, hidden: false }));
-    corr.fog = corr.els.map((el) => $('.work__fog', el));
+
+    corr.geo = { HW, FW };
+    corr.els = ARTWORKS.map((_, i) => $(`.work[data-work="${i}"]`, world));
+    corr.glows = ARTWORKS.map((_, i) => $$(`[data-glow="${i}"]`, world));
+    corr.fog = ARTWORKS.map((_, i) => [corr.els[i], $(`[data-ref="${i}"]`, world)]);
+    corr.segs = $$('[data-far]', world).map((el) => ({ el, far: +el.dataset.far, near: +el.dataset.near, kind: el.dataset.kind, fade: el.hasAttribute('data-fade'), op: 1, hidden: false }));
     return { works, D };
   }
 
   function initCorridor(wide) {
     const { works, D } = buildCorridor(wide);
     const cam = { p: 0 };
-    const YAW = wide ? 42 : 38, SHIFT = wide ? 300 : 230, SIG = 620;
+    const YAW = wide ? 40 : 36, SHIFT = wide ? 300 : 230, SIG = 640;
+    const PERSP = 950, EYE_GAP = 90, FAR = 9500, FADE = 3500;
     let scale = 1;
     const sizeStage = () => {
       scale = Math.max(.62, Math.min(1.45, window.innerWidth / 1440));
-      view.style.perspective = `${950 * scale}px`;
+      view.style.perspective = `${PERSP * scale}px`;
     };
     sizeStage();
     let lastIdx = -1;
+    const lit = new Array(N).fill(-1), fogged = new Array(N).fill(-1);
+    // Gentle "presence": the head moves a few px with walking speed, then settles at each stop.
+    let prevC = 0, sway = 0;
     function render() {
       const c = -cam.p * D;
       let yaw = 0, best = 0, bw = -1;
@@ -235,41 +394,69 @@ const ARTWORKS = [
         yaw += w.side * wt;
         if (wt > bw) { bw = wt; best = w.i; }
         const dist = c - w.z;
-        corr.fog[w.i].style.opacity = Math.max(0, Math.min(.82, (dist - 2600) / 7000)).toFixed(3);
-      }
-      // cull surfaces fully behind the visitor: planes crossing the eye are mis-sorted by browsers
-      for (const sg of corr.segs) {
-        // also drop the nearby stretch of the wall the visitor has turned away from
-        const away = sg.side !== 0 && sg.side * yaw < -.25 && sg.far > c - 1100;
-        const hide = sg.far > c + 120 || away;
-        if (hide !== sg.hidden) { sg.hidden = hide; sg.el.style.visibility = hide ? 'hidden' : ''; }
+        const fo = Math.round(Math.max(0, Math.min(.85, (dist - 2600) / 7000)) * 100) / 100;
+        if (fo !== fogged[w.i]) { fogged[w.i] = fo; corr.fog[w.i][0].style.opacity = 1 - fo; corr.fog[w.i][1].style.opacity = (1 - fo) * .16; }
+        // spotlight blooms as the visitor arrives in front of the work, and eases off when leaving
+        const g = Math.round((.2 + .8 * wt) * (1 - fo) * 100) / 100;
+        if (g !== lit[w.i]) { lit[w.i] = g; corr.glows[w.i].forEach((el) => { el.style.opacity = g; }); }
       }
       if (bw < .2) { // between stops: nearest work ahead
         best = works.reduce((b, w) => (Math.abs(c - w.v) < Math.abs(c - works[b].v) ? w.i : b), 0);
       }
       yaw *= Math.min(1, Math.max(0, -c / 700)); // walk in straight, then start turning to the walls
+      const speed = Math.min(1, Math.abs(c - prevC) / 60); prevC = c;
+      sway += (speed - sway) * .12;
+      const bob = Math.sin(c / 260) * 7 * sway;
       const camX = -yaw * SHIFT;
-      world.style.transform = `scale3d(${scale}, ${scale}, ${scale}) rotateY(${(yaw * YAW).toFixed(3)}deg) translate3d(${(-camX).toFixed(1)}px, 0, ${(-c).toFixed(1)}px)`;
+      // No plane may reach the eye: browsers project such planes incorrectly (stretched slabs,
+      // blank panels). The eye sits PERSP behind the camera origin, so for each surface find the
+      // corridor depth z where it comes within EYE_GAP of the eye plane and hide strips nearer
+      // than that. Strips are short enough that the stretch they leave is always off-screen.
+      const th = yaw * YAW * Math.PI / 180, sn = Math.sin(th), cs = Math.cos(th);
+      const cut = (x) => (PERSP - EYE_GAP + (x - camX) * sn) / cs + c;
+      const { HW: hw, FW: fw } = corr.geo;
+      const lim = { l: cut(-hw), r: cut(hw), f: Math.min(cut(-fw / 2), cut(fw / 2)) };
+      // Far architecture fades into the dark by layer opacity (compositor only), which also
+      // keeps the number of rasterised layers within the browser's tile budget.
+      for (const sg of corr.segs) {
+        const ahead = c - sg.near;
+        const op = sg.fade ? Math.round(Math.max(0, Math.min(1, (FAR - ahead) / FADE)) * 20) / 20 : 1;
+        const hide = sg.near > lim[sg.kind] || op <= 0;
+        if (hide !== sg.hidden) { sg.hidden = hide; sg.el.style.display = hide ? 'none' : ''; }
+        if (op !== sg.op) { sg.op = op; sg.el.style.opacity = op < 1 ? op : ''; }
+      }
+      world.style.transform = `scale3d(${scale}, ${scale}, ${scale}) rotateX(${(sway * -.6).toFixed(3)}deg) rotateY(${(yaw * YAW).toFixed(3)}deg) translate3d(${(-camX).toFixed(1)}px, ${bob.toFixed(1)}px, ${(-c).toFixed(1)}px)`;
       hud.bar.style.transform = `scaleX(${cam.p.toFixed(4)})`;
       intro.style.opacity = Math.max(0, 1 - cam.p / .035).toFixed(3);
       if (best !== lastIdx) { lastIdx = best; corr.current = best; updateHud(best); }
     }
+    const kick = () => {
+      world.style.transform += ' translateZ(0.01px)';
+      requestAnimationFrame(() => requestAnimationFrame(render));
+    };
     const snaps = [0, ...works.map((w) => w.p), 1];
     corr.snaps = works.map((w) => w.p);
     const tween = gsap.to(cam, {
       p: 1, ease: 'none', onUpdate: render,
       scrollTrigger: {
         trigger: stage, start: 'top top', end: () => `+=${Math.round(window.innerHeight * 10)}`,
-        pin: true, scrub: 1.1, anticipatePin: 1, invalidateOnRefresh: true,
-        snap: { snapTo: (v) => (corr.going ? v : snaps.reduce((b, x) => (Math.abs(x - v) < Math.abs(b - v) ? x : b), 0)), directional: false, duration: { min: .35, max: 1.1 }, delay: .14, ease: 'power2.inOut' }
+        pin: true, scrub: 1.2, anticipatePin: 1, invalidateOnRefresh: true,
+        // pinning switches the stage to position:fixed; Chrome can keep a stale 3D composite
+        // (flat slabs near the eye) until the view transform changes, so nudge it once
+        onToggle: () => kick(), onRefresh: () => kick(),
+        snap: { snapTo: (v) => (corr.going ? v : snaps.reduce((b, x) => (Math.abs(x - v) < Math.abs(b - v) ? x : b), 0)), directional: false, duration: { min: .5, max: 1.3 }, delay: .18, ease: 'sine.inOut' }
       }
     });
     corr.st = tween.scrollTrigger;
     corr.active = true;
     render();
+    // keep the head-sway settling after the scroll stops
+    const settle = () => { if (sway > .002) render(); };
+    gsap.ticker.add(settle);
     const onResize = () => { sizeStage(); render(); };
     window.addEventListener('resize', onResize);
     return () => {
+      gsap.ticker.remove(settle);
       window.removeEventListener('resize', onResize);
       corr.active = false; corr.st = null; world.innerHTML = ''; corr.els = []; view.style.perspective = '';
     };
@@ -313,6 +500,7 @@ const ARTWORKS = [
       setMode('corridor');
       return initCorridor(ctx.conditions.wide);
     });
+    mm.add('(max-width: 767px) and (prefers-reduced-motion: no-preference)', () => initStory());
     // Opening + section reveals (motion only)
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
